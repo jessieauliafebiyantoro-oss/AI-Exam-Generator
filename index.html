@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Exam Generator</title>
+
+```
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+```
+
+</head>
+
+<body>
+
+<div class="background-blur"></div>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+```
+<div class="logo">
+    <i class="fa-solid fa-brain"></i>
+    <span>AI Exam Generator</span>
+</div>
+
+<nav>
+
+    <a href="#dashboard">
+        <i class="fa-solid fa-house"></i>
+        Dashboard
+    </a>
+
+    <a href="#generator">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        Generator
+    </a>
+
+    <a href="#bank">
+        <i class="fa-solid fa-database"></i>
+        Bank Soal
+    </a>
+
+    <a href="#history">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        Riwayat
+    </a>
+
+    <a href="#statistic">
+        <i class="fa-solid fa-chart-line"></i>
+        Statistik
+    </a>
+
+    <a href="#simulation">
+        <i class="fa-solid fa-stopwatch"></i>
+        Simulasi Ujian
+    </a>
+
+    <a href="#settings">
+        <i class="fa-solid fa-gear"></i>
+        Pengaturan
+    </a>
+
+</nav>
+```
+
+</aside>
+
+<!-- MAIN -->
+
+<main class="main-content">
+
+```
+<!-- HEADER -->
+
+<header class="topbar">
+
+    <div>
+        <h1>AI Exam Generator</h1>
+        <p>Smart Education Platform 2026</p>
+    </div>
+
+    <div class="header-actions">
+
+        <button id="themeToggle">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <button class="premium-btn">
+            <i class="fa-solid fa-crown"></i>
+            Premium
+        </button>
+
+    </div>
+
+</header>
+
+<!-- STATS -->
+
+<section id="dashboard" class="cards">
+
+    <div class="card">
+        <h3>Total Soal</h3>
+        <span id="totalQuestions">0</span>
+    </div>
+
+    <div class="card">
+        <h3>Total Download</h3>
+        <span id="totalDownloads">0</span>
+    </div>
+
+    <div class="card">
+        <h3>Mata Pelajaran</h3>
+        <span id="favoriteSubject">-</span>
+    </div>
+
+    <div class="card">
+        <h3>Bank Soal</h3>
+        <span id="bankCount">0</span>
+    </div>
+
+</section>
+
+<!-- GENERATOR -->
+
+<section id="generator" class="glass-box">
+
+    <h2>
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        Generator Soal AI
+    </h2>
+
+    <div class="form-grid">
+
+        <input
+        type="text"
+        id="subject"
+        placeholder="Nama Mata Pelajaran">
+
+        <input
+        type="text"
+        id="topic"
+        placeholder="Topik / Materi">
+
+        <select id="education">
+
+            <option>SD</option>
+            <option>SMP</option>
+            <option>SMA</option>
+            <option>SMK</option>
+            <option>Kuliah</option>
+
+        </select>
+
+        <select id="difficulty">
+
+            <option>Mudah</option>
+            <option>Sedang</option>
+            <option>Sulit</option>
+
+        </select>
+
+        <input
+        type="number"
+        id="amount"
+        min="1"
+        max="100"
+        value="10"
+        placeholder="Jumlah Soal">
+
+        <select id="questionType">
+
+            <option>Pilihan Ganda</option>
+            <option>Essay</option>
+            <option>Benar/Salah</option>
+            <option>Menjodohkan</option>
+
+        </select>
+
+    </div>
+
+    <div class="generator-buttons">
+
+        <button id="generateBtn">
+            <i class="fa-solid fa-bolt"></i>
+            Buat Soal
+        </button>
+
+        <button id="shuffleBtn">
+            <i class="fa-solid fa-shuffle"></i>
+            Acak Soal
+        </button>
+
+        <button id="copyBtn">
+            <i class="fa-solid fa-copy"></i>
+            Copy
+        </button>
+
+        <button id="saveBtn">
+            <i class="fa-solid fa-floppy-disk"></i>
+            Simpan
+        </button>
+
+    </div>
+
+    <div id="loader" class="loader hidden">
+
+        <div class="spinner"></div>
+        <p>AI sedang membuat soal...</p>
+
+    </div>
+
+</section>
+
+<!-- OUTPUT -->
+
+<section class="glass-box">
+
+    <div class="section-title">
+
+        <h2>Hasil Soal</h2>
+
+        <div>
+
+            <button id="toggleAnswer">
+                Jawaban
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="questionOutput"></div>
+
+</section>
+
+<!-- EXPORT -->
+
+<section class="glass-box">
+
+    <h2>Export</h2>
+
+    <div class="export-buttons">
+
+        <button id="pdfBtn">
+            <i class="fa-solid fa-file-pdf"></i>
+            PDF
+        </button>
+
+        <button id="txtBtn">
+            <i class="fa-solid fa-file-lines"></i>
+            TXT
+        </button>
+
+        <button id="docBtn">
+            <i class="fa-solid fa-file-word"></i>
+            DOCX
+        </button>
+
+        <button onclick="window.print()">
+            <i class="fa-solid fa-print"></i>
+            Print
+        </button>
+
+    </div>
+
+</section>
+
+<!-- BANK SOAL -->
+
+<section id="bank" class="glass-box">
+
+    <div class="section-title">
+
+        <h2>Bank Soal</h2>
+
+        <input
+        type="text"
+        id="searchBank"
+        placeholder="Cari soal...">
+
+    </div>
+
+    <div id="bankContainer"></div>
+
+</section>
+
+<!-- HISTORY -->
+
+<section id="history" class="glass-box">
+
+    <div class="section-title">
+
+        <h2>Riwayat</h2>
+
+        <button id="clearHistory">
+            Hapus Semua
+        </button>
+
+    </div>
+
+    <div id="historyContainer"></div>
+
+</section>
+
+<!-- STATISTIC -->
+
+<section id="statistic" class="glass-box">
+
+    <h2>Statistik Penggunaan</h2>
+
+    <canvas id="statsChart"></canvas>
+
+</section>
+
+<!-- SIMULATION -->
+
+<section id="simulation" class="glass-box">
+
+    <h2>Mode Simulasi Ujian</h2>
+
+    <div class="simulation-top">
+
+        <span id="timer">00:00</span>
+
+        <button id="startExam">
+            Mulai Ujian
+        </button>
+
+    </div>
+
+    <div class="progress-container">
+
+        <div id="progressBar"></div>
+
+    </div>
+
+</section>
+
+<!-- PDF IMPORT -->
+
+<section class="glass-box">
+
+    <h2>Upload Materi</h2>
+
+    <input type="file"
+    id="pdfUpload"
+    accept=".pdf,.txt">
+
+    <div id="pdfResult"></div>
+
+</section>
+
+<!-- AI TOOLS -->
+
+<section class="glass-box ai-tools">
+
+    <h2>AI Tools</h2>
+
+    <div class="tool-grid">
+
+        <button id="blueprintBtn">
+            Buat Kisi-Kisi
+        </button>
+
+        <button id="rubricBtn">
+            Buat Rubrik
+        </button>
+
+        <button id="certificateBtn">
+            Buat Sertifikat
+        </button>
+
+    </div>
+
+    <div id="aiToolsOutput"></div>
+
+</section>
+```
+
+</main>
+
+<!-- TOAST -->
+
+<div id="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
